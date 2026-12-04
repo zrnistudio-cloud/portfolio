@@ -167,8 +167,7 @@ function blink(){ st.wink.L.to=1; st.wink.R.to=1; setTimeout(()=>{ if(!gestureAc
 
 // ---------- scroll: mira hacia donde vas ----------
 function scrolled(d){ if (Math.abs(d)<1) return; active(); st.scrollLook.to=Math.sign(d); st.lastScrollT=performance.now(); }
-addEventListener('wheel', e => scrolled(e.deltaY), { passive:true });
-addEventListener('scroll', () => { const y=scrollY; scrolled(y-st.lastScrollY); st.lastScrollY=y; }, { passive:true });
+// Reacción al scroll desactivada: el avatar no mira hacia arriba/abajo ni entorna los ojos al scrollear.
 
 // ---------- mouse / touch ----------
 addEventListener('pointermove', e => {
